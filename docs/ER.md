@@ -10,8 +10,6 @@ erDiagram
   recruitments ||--o{ roles : "役割を持つ"
   recruitments ||--o{ applications : "応募を受ける"
   recruitments ||--o{ comments : "コメントを受ける"
-  recruitments ||--o{ recruitment_tags : ""
-  tags ||--o{ recruitment_tags : ""
   roles ||--o{ applications : "希望される"
 
   users {
@@ -33,7 +31,6 @@ erDiagram
     boolean new_role_welcome "未経験の役割歓迎マーク"
     integer min_members "最低稼働人数"
     integer capacity "募集人数"
-    integer total_hours "総時間数"
     integer owner_weekly_hours "募集者が開発に使える時間"
     string technologies "使う技術"
     text owner_experience "経験したこと"
@@ -52,7 +49,7 @@ erDiagram
     bigint id PK
     bigint recruitment_id FK
     string name "役割名（フロント・バックエンドなど）"
-    integer required_hours "各役割の必要時間"
+    integer required_hours "各役割の必要時間（合計が総時間数）"
     boolean new_role_ok "未経験OK"
     datetime created_at
     datetime updated_at
@@ -86,18 +83,6 @@ erDiagram
     datetime updated_at
   }
 
-  tags {
-    bigint id PK
-    string name "一意"
-    datetime created_at
-    datetime updated_at
-  }
-
-  recruitment_tags {
-    bigint id PK
-    bigint recruitment_id FK
-    bigint tag_id FK
-  }
 ```
 
 ## テーブル詳細
@@ -118,7 +103,6 @@ erDiagram
 - new_role_welcome : boolean / 未経験の役割歓迎マークを表示するか（初期値 false）
 - min_members : integer / 最低稼働人数（必須・1 以上）
 - capacity : integer / 募集人数（必須・最低稼働人数以上）
-- total_hours : integer / 開発の総時間数
 - owner_weekly_hours : integer / 募集者が開発に使える時間（週あたり）
 - technologies : string / 使う技術
 - owner_experience : text / 募集者の経験したこと
@@ -133,7 +117,7 @@ erDiagram
 ### roles（役割）
 - recruitment_id : bigint / 所属する募集（recruitments への外部キー・必須）
 - name : string / 役割名。フロント、バックエンドなど（必須）
-- required_hours : integer / その役割に必要な時間
+- required_hours : integer / その役割に必要な時間（募集のすべての役割の合計を総時間数として表示）
 - new_role_ok : boolean / 未経験でも応募してよいか（初期値 false）
 
 ### applications（応募）
@@ -157,21 +141,14 @@ erDiagram
 - recruitment_id : bigint / コメント先の募集（recruitments への外部キー・必須）
 - body : text / コメント本文（必須）
 
-### tags（タグ）
-- name : string / タグ名（必須・ユニーク制約）
-
-### recruitment_tags（募集とタグの中間テーブル）
-- recruitment_id : bigint / 募集（recruitments への外部キー・必須）
-- tag_id : bigint / タグ（tags への外部キー・必須）
-- ユニーク制約 : recruitment_id と tag_id の組（同じタグを二重に付けない）
-
 ## 設計のポイント
 
 - **チームメンバー**は専用のテーブルを作らず、`applications.status` が「選定」の応募者で表します。連絡先（`contact_url`）は、募集の状態が「チーム結成」のときに、この応募者と募集者だけに表示します（pundit で判定）。
 - **募集の状態**は `recruitments.status` の enum で持ちます。「却下」は状態ではなく「募集中に戻す」操作なので、`reviewed_at` に日時だけを残します。
+- **総時間数**はカラムを持たず、その募集の `roles.required_hours` の合計で求めます（`recruitment.roles.sum(:required_hours)`）。役割ごとの時間と総時間数が食い違わないようにするためです。
 - **管理者**は `users.admin` の真偽値で表します。管理者の承認・却下ページは、この値で表示を切り替えます。
 - **連絡ツール**は MVP では募集テーブルの `contact_tool`（enum）と `contact_url` で持ちます。本リリースで用途ごとに複数選べるようにするときに、ツールのマスタテーブルと中間テーブルへ分けます（README の比較どおり）。
+- **使う技術・使える技術**（`recruitments.technologies` / `applications.technologies`）は、MVP では「Ruby, Rails, JavaScript」のような表示用の文字列として持ちます。MVP には技術での絞り込み検索がないためです。本リリースで検索機能を付けるときに、acts-as-taggable-on でタグ化し（gem が `tags` / `taggings` テーブルを作る）、この文字列カラムは削除します。
 - **画像**（募集の画像投稿）は Active Storage を使うため、ER 図には出していません。`active_storage_attachments` が `recruitments` を指します。
-- **タグ**は、画面遷移図の「タグ管理ページ」に合わせて `tags` と中間テーブル `recruitment_tags` で持ちます。README が本リリース用に挙げている acts-as-taggable-on（使用技術のタグ付け）とは別物です。
 - 応募は、同じ人が同じ募集に二重に応募できないよう、`applications` に `user_id` と `recruitment_id` の組の一意制約をつけます。
 - `comments` は、画面遷移図のとおり募集詳細ページの中で扱います。投稿・編集・削除は、コメントを書いた本人だけができます。
