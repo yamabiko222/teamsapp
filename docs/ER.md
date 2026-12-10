@@ -28,7 +28,6 @@ erDiagram
     string title "タイトル"
     text purpose "目的"
     boolean beginner_welcome "初心者歓迎マーク"
-    boolean new_role_welcome "未経験の役割歓迎マーク"
     integer min_members "最低稼働人数"
     integer capacity "募集人数"
     integer owner_weekly_hours "募集者が開発に使える時間"
@@ -50,7 +49,7 @@ erDiagram
     bigint recruitment_id FK
     string name "役割名（フロント・バックエンドなど）"
     integer required_hours "各役割の必要時間（合計が総時間数）"
-    boolean new_role_ok "未経験OK"
+    boolean new_role_ok "未経験OK（1つでも true なら募集に歓迎マーク）"
     datetime created_at
     datetime updated_at
   }
@@ -100,7 +99,6 @@ erDiagram
 - title : string / 募集のタイトル（必須）
 - purpose : text / 開発の目的（必須）
 - beginner_welcome : boolean / 初心者歓迎マークを表示するか（初期値 false）
-- new_role_welcome : boolean / 未経験の役割歓迎マークを表示するか（初期値 false）
 - min_members : integer / 最低稼働人数（必須・1 以上）
 - capacity : integer / 募集人数（必須・最低稼働人数以上）
 - owner_weekly_hours : integer / 募集者が開発に使える時間（週あたり）
@@ -118,7 +116,7 @@ erDiagram
 - recruitment_id : bigint / 所属する募集（recruitments への外部キー・必須）
 - name : string / 役割名。フロント、バックエンドなど（必須）
 - required_hours : integer / その役割に必要な時間（募集のすべての役割の合計を総時間数として表示）
-- new_role_ok : boolean / 未経験でも応募してよいか（初期値 false）
+- new_role_ok : boolean / 未経験でも応募してよいか（初期値 false）。1つでも true の募集に「未経験の役割歓迎」マークを表示
 
 ### applications（応募）
 - user_id : bigint / 応募者（users への外部キー・必須）
@@ -146,6 +144,7 @@ erDiagram
 - **チームメンバー**は専用のテーブルを作らず、`applications.status` が「選定」の応募者で表します。連絡先（`contact_url`）は、募集の状態が「チーム結成」のときに、この応募者と募集者だけに表示します（pundit で判定）。
 - **募集の状態**は `recruitments.status` の enum で持ちます。「却下」は状態ではなく「募集中に戻す」操作なので、`reviewed_at` に日時だけを残します。
 - **総時間数**はカラムを持たず、その募集の `roles.required_hours` の合計で求めます（`recruitment.roles.sum(:required_hours)`）。役割ごとの時間と総時間数が食い違わないようにするためです。
+- **未経験の役割歓迎マーク**はカラムを持たず、その募集の `roles.new_role_ok` が1つでも true なら表示します（`recruitment.roles.any?(&:new_role_ok)`）。役割ごとの設定とマークが食い違わないようにするためです。初心者歓迎マーク（`beginner_welcome`）は役割から求められないので、募集のカラムとして持ちます。
 - **管理者**は `users.admin` の真偽値で表します。管理者の承認・却下ページは、この値で表示を切り替えます。
 - **連絡ツール**は MVP では募集テーブルの `contact_tool`（enum）と `contact_url` で持ちます。本リリースで用途ごとに複数選べるようにするときに、ツールのマスタテーブルと中間テーブルへ分けます（README の比較どおり）。
 - **使う技術・使える技術**（`recruitments.technologies` / `applications.technologies`）は、MVP では「Ruby, Rails, JavaScript」のような表示用の文字列として持ちます。MVP には技術での絞り込み検索がないためです。本リリースで検索機能を付けるときに、acts-as-taggable-on でタグ化し（gem が `tags` / `taggings` テーブルを作る）、この文字列カラムは削除します。
