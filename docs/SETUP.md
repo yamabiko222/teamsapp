@@ -2,7 +2,7 @@
 
 ## 動作環境
 
-- Ruby 3.4.10（`.ruby-version` で固定）
+- Ruby 3.4.13（`.ruby-version` で固定）
 - Rails 8.1
 - PostgreSQL 16（Docker で起動）
 
@@ -16,7 +16,7 @@
 
 ```bash
 # Ruby
-rbenv install 3.4.10
+rbenv install 3.4.13
 
 # pg gem のビルド用に libpq を入れる（macOS）
 brew install libpq
