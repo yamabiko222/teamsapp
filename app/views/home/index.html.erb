@@ -1,0 +1,10 @@
+<h1>teamsapp</h1>
+<p>初心者も参加できるチーム開発の募集掲示板です。</p>
+
+<% if user_signed_in? %>
+ <p><%= current_user.name %> さん、こんにちは</p>
+ <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
+<% else %>
+     <%= link_to "新規登録", new_user_registration_path %>
+     <%= link_to "ログイン", new_user_session_path %>
+<% end %>
