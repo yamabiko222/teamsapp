@@ -221,6 +221,7 @@ https://docs.google.com/forms/d/e/1FAIpQLSfzT6WZfl-wgK2QODB_uK7xbJreLSJnJPxTtoMW
 - 使用経路の簡易化、
 - 利用規約/プライバシーポリシー
 - 連絡・管理ツールを用途ごと（チャット、タスク管理、Web 会議）に複数指定できる機能
+- パスワード再設定の機能
 
 ---
 
