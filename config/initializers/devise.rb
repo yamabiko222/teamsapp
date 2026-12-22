@@ -126,7 +126,7 @@ Devise.setup do |config|
   config.stretches = Rails.env.test? ? 1 : 12
 
   # Set up a pepper to generate the hashed password.
-  
+
   # Send a notification to the original email when the user's email is changed.
   # config.send_email_changed_notification = false
 
