@@ -1,0 +1,53 @@
+<section class="text-center py-8">
+  <h1 class="text-3xl font-bold mb-4">初心者も参加できる<br>チーム開発の募集掲示板</h1>
+  <p class="mb-8">失敗しても大丈夫。いろいろな役割を試しながら、チーム開発の経験を積める場所です。</p>
+
+  <% if user_signed_in? %>
+    <p class="font-bold"><%= current_user.name %> さん、こんにちは</p>
+    <p class="text-gray-600">募集の投稿は準備中です。</p>
+  <% else %>
+    <div class="flex flex-wrap justify-center gap-4">
+      <%= link_to "新規登録", new_user_registration_path, class: "bg-blue-600 text-white rounded px-6 py-3 hover:bg-blue-700" %>
+      <%= link_to "ログイン", new_user_session_path, class: "bg-white border border-gray-300 rounded px-6 py-3 hover:bg-gray-100" %>
+    </div>
+  <% end %>
+</section>
+
+
+<section class="py-8">
+  <h2 class="text-2xl font-bold text-center mb-6">使い方</h2>
+
+  <div class="grid gap-4 md:grid-cols-3">
+    <div class="bg-white rounded shadow p-6">
+      <h3 class="font-bold mb-2">1. 募集する・探す</h3>
+      <p>作りたいものと必要な役割を書いて募集します。参加したい人は、募集の一覧から探します。</p>
+    </div>
+
+    <div class="bg-white rounded shadow p-6">
+      <h3 class="font-bold mb-2">2. 役割を選んで応募する</h3>
+      <p>やってみたい役割を選んで応募します。募集した人が、参加するメンバーを決めます。</p>
+    </div>
+
+    <div class="bg-white rounded shadow p-6">
+      <h3 class="font-bold mb-2">3. チームで開発する</h3>
+      <p>管理者が承認するとチーム結成です。連絡先がメンバーに表示され、開発を始められます。</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-8">
+  <h2 class="text-2xl font-bold text-center mb-6">募集に付くマーク</h2>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="bg-white rounded shadow p-6">
+      <p class="inline-block bg-green-100 text-green-800 rounded px-3 py-1 mb-3">初心者歓迎</p>
+      <p>チーム開発が初めての人も参加できる募集です。</p>
+    </div>
+
+    <div class="bg-white rounded shadow p-6">
+      <p class="inline-block bg-blue-100 text-blue-800 rounded px-3 py-1 mb-3">未経験の役割歓迎</p>
+      <p>やったことがない役割にも応募できる募集です。</p>
+    </div>
+  </div>
+</section>
