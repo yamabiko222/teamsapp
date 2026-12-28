@@ -119,6 +119,8 @@ GEM
     dotenv (3.2.0)
     drb (2.3.0)
     ed25519 (1.4.0)
+    enum_help (0.0.20)
+      activesupport (>= 3.0.0)
     erb (6.0.7)
     erubi (1.13.1)
     et-orbi (1.4.2)
@@ -419,6 +421,7 @@ DEPENDENCIES
   debug
   devise
   devise-i18n
+  enum_help
   image_processing (~> 2.0)
   importmap-rails
   jbuilder
@@ -427,6 +430,7 @@ DEPENDENCIES
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.4)
+  rails-i18n
   rubocop-rails-omakase
   selenium-webdriver
   solid_cable
