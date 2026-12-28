@@ -1,5 +1,5 @@
 <div class="max-w-md mx-auto bg-white rounded shadow p-6">
-  <h2 class="text-2xl font-bold mb-6">Sign up</h2>
+  <h2 class="text-2xl font-bold mb-6">新規登録</h2>
 
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
     <%= render "devise/shared/error_messages", resource: resource %>
@@ -17,7 +17,7 @@
     <div class="mb-4">
       <p><%= f.label :password %></p>
       <% if @minimum_password_length %>
-        <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+        <p><em>（<%= @minimum_password_length %>文字以上）</em></p>
       <% end %>
       <p><%= f.password_field :password, autocomplete: "new-password", class: "w-full border border-gray-300 rounded px-3 py-2" %></p>
     </div>
@@ -28,7 +28,7 @@
     </div>
 
     <div class="actions">
-      <%= f.submit "Sign up", class: "w-full bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700 cursor-pointer" %>
+      <%= f.submit "登録する", class: "w-full bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700 cursor-pointer" %>
     </div>
   <% end %>
 
