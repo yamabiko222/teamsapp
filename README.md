@@ -1,5 +1,6 @@
 # teamsapp
 
+- 本番 URL: https://teamsapp-2711.onrender.com
 - 画面遷移図: [Figma](https://www.figma.com/design/lecTtFpbie6xLC0fDKnX7j/teamsapp-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E5%9B%B3?node-id=1-149)
 - 開発環境のセットアップ手順: [docs/SETUP.md](docs/SETUP.md)
 
@@ -323,7 +324,7 @@ https://docs.google.com/forms/d/e/1FAIpQLSfzT6WZfl-wgK2QODB_uK7xbJreLSJnJPxTtoMW
 | MySQL | 不採用 | Render では標準で用意されておらず、別のサービスを契約する必要がある |
 | SQLite | 不採用 | Render の無料プランではサーバーの再起動でデータが消えてしまう |
 
-※ Render の無料 PostgreSQL には利用期限があるため、本番運用前に料金プランを確認します。
+※ Render の無料 PostgreSQL は、作成から30日で期限が切れます。使い続ける場合は、期限までに有料プランへ変更します。
 
 #### デプロイ
 
