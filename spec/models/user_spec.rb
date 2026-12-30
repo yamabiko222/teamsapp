@@ -35,6 +35,12 @@ RSpec.describe User, type: :model do
         expect(user.errors[:password]).to be_present
     end
 
+    it "パスワードが6文字なら有効になる" do
+        user = build(:user, password: "a" * 6)
+
+        expect(user).to be_valid
+    end
+
     it "admin の初期値は false になる" do
         user = User.new
 
