@@ -340,8 +340,8 @@ https://docs.google.com/forms/d/e/1FAIpQLSfzT6WZfl-wgK2QODB_uK7xbJreLSJnJPxTtoMW
 
 | 候補 | 採用/不採用 | 理由 |
 | --- | --- | --- |
-| Render の自動デプロイのみ | 採用（MVP） | 追加の設定なしで push するだけで公開でき、まず動くものを出すことを優先できる |
-| GitHub Actions | 採用（本リリース） | push のたびにテストを自動で実行し、失敗したコードが公開されるのを防げる |
+| Render の自動デプロイ | 採用（MVP） | 追加の設定なしで、main に入れるだけで公開でき、まず動くものを出すことを優先できる |
+| GitHub Actions | 採用（MVP） | PR のたびにテストを自動で実行し、失敗したコードが公開されるのを防げる |
 
 #### 認証
 
