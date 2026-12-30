@@ -39,7 +39,14 @@ http://localhost:3000 で確認できます。
 | DB 起動 / 停止 | `docker compose up -d` / `docker compose down` |
 | マイグレーション | `bin/rails db:migrate` |
 | テスト | `bundle exec rspec` |
+| カバレッジを見る | `bundle exec rspec` のあとに `open coverage/index.html` |
 | Lint | `bin/rubocop` |
+
+### カバレッジの見方
+
+カバレッジは、テストが通ったコードの行の割合です。`coverage/index.html` でファイルを選ぶと、通っていない行が分かります。
+
+数字が高くても、正しく確かめられているとは限りません。足りないテストを探すために使います。
 
 ## DB 接続設定
 
