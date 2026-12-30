@@ -38,7 +38,7 @@ http://localhost:3000 で確認できます。
 | サーバー起動 | `bin/dev` |
 | DB 起動 / 停止 | `docker compose up -d` / `docker compose down` |
 | マイグレーション | `bin/rails db:migrate` |
-| テスト | `bin/rails test` |
+| テスト | `bundle exec rspec` |
 | Lint | `bin/rubocop` |
 
 ## DB 接続設定
