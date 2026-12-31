@@ -57,4 +57,51 @@ RSpec.describe "募集の投稿", type: :request do
     expect(response.body).to include("タイトルを入力してください")
     expect(response.body).to include("チーム開発を経験したい")
   end
+
+  it "入力した内容が、そのまま保存される" do
+    user = create(:user)
+    sign_in user
+
+    post recruitments_path, params: {
+      recruitment: valid_params.merge(
+        beginner_welcome: "1",
+        owner_weekly_hours: 10,
+        technologies: "Ruby, Rails",
+        owner_experience: "個人開発",
+        owner_goal: "チーム開発",
+        contact_tool: "slack",
+        contact_url: "https://example.com/invite",
+        roles_attributes: { "0" => { name: "フロントエンド", required_hours: 10, new_role_ok: "1" } }
+      )
+    }
+
+    recruitment = Recruitment.last
+    expect(recruitment).to have_attributes(
+      user: user,
+      title: "チーム開発のメンバー募集",
+      purpose: "チーム開発を経験したい",
+      min_members: 2,
+      capacity: 5,
+      beginner_welcome: true,
+      owner_weekly_hours: 10,
+      technologies: "Ruby, Rails",
+      owner_experience: "個人開発",
+      owner_goal: "チーム開発",
+      contact_tool: "slack",
+      contact_url: "https://example.com/invite"
+    )
+    expect(recruitment.roles.first).to have_attributes(
+      name: "フロントエンド",
+      required_hours: 10,
+      new_role_ok: true
+    )
+  end
+
+  it "投稿画面に、役割の入力欄が最初から1つある" do
+    sign_in create(:user)
+
+    get new_recruitment_path
+
+    expect(response.body).to include("recruitment[roles_attributes][0][name]")
+  end
 end

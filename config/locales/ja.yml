@@ -18,6 +18,8 @@ ja:
         capacity: 募集人数
         roles: 役割
         contact_url: 招待 URL
+        contact_tool: 連絡ツール
+        owner_weekly_hours: 週の稼働時間
       recruitment/roles:
         name: 役割名
         required_hours: 必要時間

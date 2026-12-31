@@ -110,4 +110,32 @@ RSpec.describe Recruitment, type: :model do
     expect(recruitment).to be_invalid
     expect(recruitment.errors[:contact_url]).to be_present
   end
+
+  it "招待 URL に改行が入っていると無効になる" do
+    recruitment = build(:recruitment, contact_url: "javascript:alert(1)\nhttps://example.com")
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:contact_url]).to be_present
+  end
+
+  it "募集人数が101人だと無効になる" do
+    recruitment = build(:recruitment, capacity: 101)
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:capacity]).to be_present
+  end
+
+  it "開発に使える時間が169時間だと無効になる" do
+    recruitment = build(:recruitment, owner_weekly_hours: 169)
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:owner_weekly_hours]).to be_present
+  end
+
+  it "一覧にない連絡ツールだと無効になる" do
+    recruitment = build(:recruitment, contact_tool: "bogus")
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:contact_tool]).to be_present
+  end
 end
