@@ -1,0 +1,82 @@
+<% input = "w-full border border-gray-300 rounded px-3 py-2" %>
+
+<%= form_with model: recruitment do |f| %>
+  <div class="text-red-600 mb-4">
+    <%= render "devise/shared/error_messages", resource: recruitment %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :title, "タイトル（必須）" %>
+    <%= f.text_field :title, class: input %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :purpose, "目的（必須）" %>
+    <%= f.text_area :purpose, rows: 4, class: input %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.check_box :beginner_welcome %>
+    <%= f.label :beginner_welcome, "初心者歓迎マークを表示する" %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :min_members, "最低稼働人数（必須・募集者本人を含む）" %>
+    <%= f.number_field :min_members, min: 2, max: 100, class: input %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :capacity, "募集人数（必須・募集者本人を含む）" %>
+    <%= f.number_field :capacity, min: 2, max: 100, class: input %>
+  </div>
+
+  <div class="mb-6 border-t border-gray-200 pt-4" data-controller="roles">
+    <h2 class="text-xl font-bold mb-2">役割（1つ以上）</h2>
+
+    <div data-roles-target="list">
+      <%= f.fields_for :roles do |r| %>
+        <%= render "role_fields", r: r, input: input %>
+      <% end %>
+    </div>
+
+    <template data-roles-target="template">
+      <%= f.fields_for :roles, Role.new, child_index: "NEW_ROLE" do |r| %>
+        <%= render "role_fields", r: r, input: input %>
+      <% end %>
+    </template>
+
+    <button type="button" data-action="roles#add" class="border border-blue-600 text-blue-600 rounded px-4 py-2 hover:bg-blue-50 cursor-pointer">役割を追加</button>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :owner_weekly_hours, "あなたが開発に使える時間（週）" %>
+    <%= f.number_field :owner_weekly_hours, min: 1, max: 168, class: input %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :technologies, "使う技術（例：Ruby, Rails, JavaScript）" %>
+    <%= f.text_field :technologies, class: input %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :owner_experience, "経験したこと" %>
+    <%= f.text_area :owner_experience, rows: 3, class: input %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :owner_goal, "この開発で経験したいこと" %>
+    <%= f.text_area :owner_goal, rows: 3, class: input %>
+  </div>
+
+  <div class="mb-4">
+    <%= f.label :contact_tool, "連絡ツール" %>
+    <%= f.select :contact_tool, Recruitment.contact_tools_i18n.invert, { include_blank: "選んでください" }, class: input %>
+  </div>
+
+  <div class="mb-6">
+    <%= f.label :contact_url, "招待 URL（承認後、チームメンバーだけに表示されます）" %>
+    <%= f.url_field :contact_url, placeholder: "https://", class: input %>
+  </div>
+
+  <%= f.submit "投稿する", class: "w-full bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700 cursor-pointer" %>
+<% end %>

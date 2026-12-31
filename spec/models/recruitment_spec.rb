@@ -69,7 +69,7 @@ RSpec.describe Recruitment, type: :model do
 
   it "総時間数は役割の必要時間の合計になる" do
     recruitment = create(:recruitment)
-    create(:role, recruitment: recruitment, required_hours: 10)
+    # 募集には、最初から10時間の役割が1つ付いている
     create(:role, recruitment: recruitment, required_hours: 20)
 
     expect(recruitment.total_hours).to eq 30
@@ -80,6 +80,7 @@ RSpec.describe Recruitment, type: :model do
     create(:role, recruitment: recruitment, new_role_ok: false)
     create(:role, recruitment: recruitment, new_role_ok: true)
 
+    recruitment.reload
     expect(recruitment.new_role_welcome?). to be true
   end
 
@@ -88,6 +89,25 @@ RSpec.describe Recruitment, type: :model do
     create(:role, recruitment: recruitment, new_role_ok: false)
     create(:role, recruitment: recruitment, new_role_ok: false)
 
+    recruitment.reload
     expect(recruitment.new_role_welcome?).to be false
+  end
+  it "募集に役割が一つもないと無効になる" do
+    recruitment = build(:recruitment, roles: [])
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:roles]).to be_present
+  end
+
+  it "招待URLがhttps// で始めれば有効になる" do
+    recruitment = build(:recruitment, contact_url: "https://example.com/invite")
+
+    expect(recruitment).to be_valid
+  end
+  it "招待 URL が javascript: で始まると無効になる" do
+    recruitment = build(:recruitment, contact_url: "javascript:alert('XSS')")
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:contact_url]).to be_present
   end
 end

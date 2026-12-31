@@ -1,6 +1,7 @@
 class Recruitment < ApplicationRecord
   belongs_to :user
   has_many :roles, dependent: :destroy
+  accepts_nested_attributes_for :roles
 
   enum :status, { recruiting: 0, pending: 1, team_formed: 2, closed: 3 }
   enum :contact_tool, {
@@ -22,7 +23,9 @@ class Recruitment < ApplicationRecord
  greater_than_or_equal_to: 2 }, allow_nil: true
   validates :capacity, numericality: { only_integer: true,
  greater_than_or_equal_to: :min_members }, allow_nil: true, if: :min_members
-
+  validates :roles, presence: true
+  validates :contact_url, format: { with: /\Ahttps?:\/\/\S+\z/, message: "は http:// か https:// で始まる URL を入力してください" },
+                          allow_blank: true
  def total_hours
   roles.sum(:required_hours)
  end

@@ -13,4 +13,5 @@ Rails.application.routes.draw do
     # root "posts#index"
     devise_for :users
   root "home#index"
+  resources :recruitments,  only: [ :new, :create ]
 end
