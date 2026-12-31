@@ -99,7 +99,7 @@ erDiagram
 - title : string / 募集のタイトル（必須）
 - purpose : text / 開発の目的（必須）
 - beginner_welcome : boolean / 初心者歓迎マークを表示するか（初期値 false）
-- min_members : integer / 最低稼働人数（必須・1 以上）
+- min_members : integer / 最低稼働人数（必須・2 以上。募集者本人を含む）
 - capacity : integer / 募集人数（必須・最低稼働人数以上）
 - owner_weekly_hours : integer / 募集者が開発に使える時間（週あたり）
 - technologies : string / 使う技術

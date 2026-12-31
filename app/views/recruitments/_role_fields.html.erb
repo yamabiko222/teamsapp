@@ -1,0 +1,20 @@
+<div class="border border-gray-300 rounded p-4 mb-4" data-roles-target="item">
+  <div class="mb-3">
+    <%= r.label :name, "役割名（必須・例：フロントエンド）" %>
+    <%= r.text_field :name, class: input %>
+  </div>
+
+  <div class="mb-3">
+    <%= r.label :required_hours, "必要時間" %>
+    <%= r.number_field :required_hours, min: 1, max: 10000, class: input %>
+  </div>
+
+  <div class="flex justify-between">
+    <div>
+      <%= r.check_box :new_role_ok %>
+      <%= r.label :new_role_ok, "未経験OK" %>
+    </div>
+
+    <button type="button" data-action="roles#remove" class="text-red-600 hover:underline cursor-pointer">この役割を削除</button>
+  </div>
+</div>

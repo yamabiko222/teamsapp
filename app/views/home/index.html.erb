@@ -3,8 +3,8 @@
   <p class="mb-8">失敗しても大丈夫。いろいろな役割を試しながら、チーム開発の経験を積める場所です。</p>
 
   <% if user_signed_in? %>
-    <p class="font-bold"><%= current_user.name %> さん、こんにちは</p>
-    <p class="text-gray-600">募集の投稿は準備中です。</p>
+        <%= link_to "募集を投稿する", new_recruitment_path, class: "inline-block bg-blue-600 text-white rounded px-6 py-3 hover:bg-blue-700" %>
+
   <% else %>
     <div class="flex flex-wrap justify-center gap-4">
       <%= link_to "新規登録", new_user_registration_path, class: "bg-blue-600 text-white rounded px-6 py-3 hover:bg-blue-700" %>
