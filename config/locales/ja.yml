@@ -2,6 +2,8 @@ ja:
   activerecord:
     models:
       user: ユーザー
+      recruitment: 募集
+      role: 役割
     attributes:
       user:
         name: 名前
@@ -9,3 +11,28 @@ ja:
         password: パスワード
         password_confirmation: パスワード（確認）
         remember_me: ログイン状態を保存する
+      recruitment:
+        title: タイトル
+        purpose: 目的
+        min_members: 最低稼働人数
+        capacity: 募集人数
+        roles: 役割
+        contact_url: 招待 URL
+        contact_tool: 連絡ツール
+        owner_weekly_hours: 週の稼働時間
+      recruitment/roles:
+        name: 役割名
+        required_hours: 必要時間
+  enums:
+    recruitment:
+      contact_tool:
+        line_open_chat: LINE オープンチャット
+        slack: Slack
+        discord: Discord
+        microsoft_teams: Microsoft Teams
+        github: GitHub
+        trello: Trello
+        jira: Jira
+        notion: Notion
+        zoom: Zoom
+        google_meet: Google Meet

@@ -13,4 +13,10 @@ RSpec.describe Role, type: :model do
     expect(role).to be_invalid
     expect(role.errors[:name]).to be_present
   end
+  it "必要時間が0だと無効になる" do
+    role = build(:role, required_hours: 0)
+
+    expect(role).to be_invalid
+    expect(role.errors[:required_hours]).to be_present
+  end
 end
