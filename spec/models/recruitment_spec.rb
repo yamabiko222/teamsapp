@@ -1,0 +1,93 @@
+require 'rails_helper'
+
+RSpec.describe Recruitment, type: :model do
+  it "必須項目が揃っていれば有効になる" do
+    recruitment = build(:recruitment)
+
+    expect(recruitment).to be_valid
+  end
+
+  it "タイトルが空だと無効になる" do
+    recruitment = build(:recruitment, title: "")
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:title]).to be_present
+  end
+
+  it "目的が空だと無効になる" do
+    recruitment = build(:recruitment, purpose: "")
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:purpose]).to be_present
+  end
+
+  it "募集人数が空だと無効になる" do
+    recruitment = build(:recruitment, capacity: nil)
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:capacity]).to be_present
+  end
+
+  it "最低稼働人数が二人なら有効になる" do
+    recruitment = build(:recruitment, min_members: 2)
+
+    expect(recruitment).to be_valid
+  end
+
+  it "最低稼働人数が空だと無効になる" do
+    recruitment = build(:recruitment, min_members: nil)
+
+    expect(recruitment). to be_invalid
+    expect(recruitment.errors[:min_members]).to be_present
+  end
+
+  it "最低稼働人数が一人だと無効になる" do
+    recruitment = build(:recruitment, min_members: 1)
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:min_members]).to be_present
+  end
+
+  it "募集人数が最低稼働人数より少ないと無効になる" do
+    recruitment = build(:recruitment, min_members: 3, capacity: 2)
+
+    expect(recruitment).to be_invalid
+    expect(recruitment.errors[:capacity]).to be_present
+  end
+
+  it "募集人数が最低稼働人数と同じなら有効になる" do
+    recruitment = build(:recruitment, min_members: 3, capacity: 3)
+
+    expect(recruitment).to be_valid
+  end
+
+  it "新しい募集の状態は募集中になる" do
+    recruitment = Recruitment.new
+
+    expect(recruitment).to be_recruiting
+  end
+
+  it "総時間数は役割の必要時間の合計になる" do
+    recruitment = create(:recruitment)
+    create(:role, recruitment: recruitment, required_hours: 10)
+    create(:role, recruitment: recruitment, required_hours: 20)
+
+    expect(recruitment.total_hours).to eq 30
+  end
+
+  it "未経験のOKの役割が一つでもあれば歓迎マークが付く" do
+    recruitment = create(:recruitment)
+    create(:role, recruitment: recruitment, new_role_ok: false)
+    create(:role, recruitment: recruitment, new_role_ok: true)
+
+    expect(recruitment.new_role_welcome?). to be true
+  end
+
+  it " 未経験のOKの役割がなければ歓迎マークは付かない" do
+    recruitment = create(:recruitment)
+    create(:role, recruitment: recruitment, new_role_ok: false)
+    create(:role, recruitment: recruitment, new_role_ok: false)
+
+    expect(recruitment.new_role_welcome?).to be false
+  end
+end
