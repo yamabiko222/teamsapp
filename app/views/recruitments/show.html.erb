@@ -1,0 +1,52 @@
+<div class="max-w-2xl mx-auto bg-white rounded shadow p-6 break-words">
+  <%= render "badges", recruitment: @recruitment %>
+
+  <h1 class="text-2xl font-bold my-4"><%= @recruitment.title %></h1>
+
+  <p class="text-sm text-gray-600 mb-6">
+    募集者：<%= @recruitment.user.name %> ／ 投稿日：<%= l @recruitment.created_at.to_date %>
+  </p>
+
+  <h2 class="font-bold">目的</h2>
+  <p class="whitespace-pre-wrap mb-4"><%= @recruitment.purpose %></p>
+  <h2 class="font-bold">人数（募集者本人を含む）</h2>
+  <p class="mb-4">最低 <%= @recruitment.min_members %>人 ／ 募集 <%= @recruitment.capacity %>人</p>
+
+  <h2 class="font-bold mb-2">役割</h2>
+  <table class="w-full mb-2 whitespace-nowrap">
+    <thead>
+      <tr class="border-b border-gray-300 text-left">
+        <th class="py-2">役割名</th>
+        <th class="py-2">必要時間</th>
+        <th class="py-2">未経験</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recruitment.roles.each do |role| %>
+        <tr class="border-b border-gray-200">
+          <td class="py-2 pr-2 whitespace-normal wrap-anywhere"><%= role.name %></td>
+          <td class="py-2"><%= role.required_hours ? "#{role.required_hours}時間" : "未定" %></td>
+          <td class="py-2"><%= role.new_role_ok? ? "OK" : "-" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <p class="font-bold mb-6">総時間数：<%= @recruitment.total_hours %>時間</p>
+
+  <h2 class="font-bold">募集者が開発に使える時間（週）</h2>
+  <p class="mb-4"><%= @recruitment.owner_weekly_hours ? "#{@recruitment.owner_weekly_hours}時間" : "未入力" %></p>
+
+  <h2 class="font-bold">使う技術</h2>
+  <p class="mb-4"><%= @recruitment.technologies.presence || "未入力" %></p>
+
+  <h2 class="font-bold">募集者が経験したこと</h2>
+  <p class="whitespace-pre-wrap mb-4"><%= @recruitment.owner_experience.presence || "未入力" %></p>
+
+  <h2 class="font-bold">この開発で経験したいこと</h2>
+  <p class="whitespace-pre-wrap mb-4"><%= @recruitment.owner_goal.presence || "未入力" %></p>
+
+  <h2 class="font-bold">連絡ツール</h2>
+  <p class="mb-6"><%= @recruitment.contact_tool_i18n.presence || "未入力" %></p>
+
+  <%= link_to "募集一覧に戻る", recruitments_path, class: "text-blue-600 hover:underline" %>
+</div>

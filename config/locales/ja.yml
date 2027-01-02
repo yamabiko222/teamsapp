@@ -25,6 +25,11 @@ ja:
         required_hours: 必要時間
   enums:
     recruitment:
+      status:
+        recruiting: 募集中
+        pending: 承認待ち
+        team_formed: チーム結成
+        closed: 終了
       contact_tool:
         line_open_chat: LINE オープンチャット
         slack: Slack
@@ -36,3 +41,10 @@ ja:
         notion: Notion
         zoom: Zoom
         google_meet: Google Meet
+  views:
+    pagination:
+      first: « 最初
+      last: 最後 »
+      previous: ‹ 前へ
+      next: 次へ ›
+      truncate: …

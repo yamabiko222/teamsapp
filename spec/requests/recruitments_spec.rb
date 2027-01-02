@@ -37,7 +37,7 @@ RSpec.describe "募集の投稿", type: :request do
       post recruitments_path, params: { recruitment: valid_params }
     }.to change(Recruitment, :count).by(1).and change(Role, :count).by(1)
 
-    expect(response).to redirect_to(root_path)
+        expect(response).to redirect_to(recruitment_path(Recruitment.last))
   end
     it "役割がないと投稿できない" do
     sign_in create(:user)
