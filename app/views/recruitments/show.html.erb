@@ -47,6 +47,8 @@
 
   <h2 class="font-bold">連絡ツール</h2>
   <p class="mb-6"><%= @recruitment.contact_tool_i18n.presence || "未入力" %></p>
-
+  <% if policy(@recruitment).edit? %>
+    <%= link_to "編集する", edit_recruitment_path(@recruitment), class: "inline-block bg-blue-600 text-white rounded px-4 py-2 mr-4 hover:bg-blue-700" %>
+  <% end %>
   <%= link_to "募集一覧に戻る", recruitments_path, class: "text-blue-600 hover:underline" %>
 </div>

@@ -1,4 +1,5 @@
-<div class="border border-gray-300 rounded p-4 mb-4" data-roles-target="item">
+<div class="border border-gray-300 rounded p-4 mb-4" data-roles-target="item" <%= "hidden" if r.object.marked_for_destruction? %>>
+  <%= r.hidden_field :_destroy if r.object.persisted? %>
   <div class="mb-3">
     <%= r.label :name, "役割名（必須・例：フロントエンド）" %>
     <%= r.text_field :name, class: input %>

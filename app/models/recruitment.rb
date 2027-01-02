@@ -1,7 +1,7 @@
 class Recruitment < ApplicationRecord
   belongs_to :user
-  has_many :roles, dependent: :destroy
-  accepts_nested_attributes_for :roles
+  has_many :roles, -> { order(:id) }, dependent: :destroy
+  accepts_nested_attributes_for :roles, allow_destroy: true
 
   enum :status, { recruiting: 0, pending: 1, team_formed: 2, closed: 3 }
   enum :contact_tool, {
