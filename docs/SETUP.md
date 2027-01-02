@@ -48,6 +48,27 @@ http://localhost:3000 で確認できます。
 
 数字が高くても、正しく確かめられているとは限りません。足りないテストを探すために使います。
 
+## サンプルデータ
+
+```bash
+bin/rails db:seed
+```
+
+ユーザー3人と募集12件が入ります。何回実行しても増えません。
+
+- 開発環境では `sample1@example.com`〜`sample3@example.com`、パスワード `password` でログインできます。
+- 管理者は、環境変数 `ADMIN_EMAIL` と `ADMIN_PASSWORD` を付けて実行したときだけ作られます。
+
+### 本番（Render）で実行する
+
+1. Render の Environment に `RUN_SEEDS`（値は `true`）、`ADMIN_EMAIL`、`ADMIN_PASSWORD` を追加する
+2. デプロイが終わり、管理者でログインできることを確認する
+3. `RUN_SEEDS` と `ADMIN_PASSWORD` を削除する
+
+- `ADMIN_EMAIL` には、まだ登録していないメールアドレスを使います。登録済みだと管理者になりません。
+- `ADMIN_PASSWORD` は、ほかで使っていない長いものにします。
+- データベースを新しく作り直したときは、`RUN_SEEDS` がなくてもサンプルデータが入ります。
+
 ## DB 接続設定
 
 開発・テスト環境は `config/database.yml` で以下の環境変数を参照します（未設定ならデフォルト値）。
