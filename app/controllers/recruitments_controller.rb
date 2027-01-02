@@ -24,6 +24,22 @@ class RecruitmentsController < ApplicationController
     end
   end
 
+  def edit
+    @recruitment = Recruitment.find(params[:id])
+    authorize @recruitment
+  end
+
+  def update
+    @recruitment = Recruitment.find(params[:id])
+    authorize @recruitment
+
+    if @recruitment.update(recruitment_params)
+      redirect_to @recruitment, notice: "募集を更新しました"
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
   private
 
   def recruitment_params
@@ -31,7 +47,7 @@ class RecruitmentsController < ApplicationController
       :title, :purpose, :beginner_welcome, :min_members, :capacity,
       :owner_weekly_hours, :technologies, :owner_experience, :owner_goal,
       :contact_tool, :contact_url,
-      roles_attributes: [ [ :name, :required_hours, :new_role_ok ] ]
+      roles_attributes: [ [ :id, :name, :required_hours, :new_role_ok, :_destroy ] ]
     ])
   end
 end

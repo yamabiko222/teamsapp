@@ -78,5 +78,5 @@
     <%= f.url_field :contact_url, placeholder: "https://", class: input %>
   </div>
 
-  <%= f.submit "投稿する", class: "w-full bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700 cursor-pointer" %>
+  <%= f.submit (recruitment.persisted? ? "更新する" : "投稿する"),  class: "w-full bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700 cursor-pointer" %>
 <% end %>

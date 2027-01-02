@@ -8,7 +8,15 @@ export default class extends Controller {
     this.listTarget.insertAdjacentHTML("beforeend", html)
   }
 
-  remove(event) {
-    event.target.closest("[data-roles-target='item']").remove()
+    remove(event) {
+    const item = event.target.closest("[data-roles-target='item']")
+    const destroyField = item.querySelector("input[name$='[_destroy]']")
+
+    if (destroyField) {
+      destroyField.value = "1"
+      item.hidden = true
+    } else {
+      item.remove()
+    }
   }
 }
