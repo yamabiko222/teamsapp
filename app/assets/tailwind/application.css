@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+.pagination {
+  @apply flex flex-wrap justify-center gap-4 mt-8;
+}
+
+.pagination a {
+  @apply text-blue-600 hover:underline;
+}
+
+.pagination .current {
+  @apply font-bold;
+}

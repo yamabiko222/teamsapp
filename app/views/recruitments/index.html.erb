@@ -1,0 +1,21 @@
+<h1 class="text-2xl font-bold mb-6">募集一覧</h1>
+
+<% if @recruitments.empty? %>
+  <p>募集はまだありません。</p>
+<% end %>
+
+<% @recruitments.each do |recruitment| %>
+  <div class="bg-white rounded shadow p-6 mb-4">
+    <%= render "badges", recruitment: recruitment %>
+
+    <h2 class="text-xl font-bold my-2 break-words">
+      <%= link_to recruitment.title, recruitment, class: "text-blue-600 hover:underline" %>
+    </h2>
+
+    <p class="text-sm text-gray-600">
+      募集者：<%= recruitment.user.name %> ／ 募集人数：<%= recruitment.capacity %>人 ／ 投稿日：<%= l recruitment.created_at.to_date %>
+    </p>
+  </div>
+<% end %>
+
+<%= paginate @recruitments %>

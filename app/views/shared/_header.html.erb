@@ -3,6 +3,7 @@
     <%= link_to "teamsapp", root_path, class: "text-xl font-bold text-blue-600" %>
 
     <nav class="flex flex-wrap items-center gap-4 text-sm">
+      <%= link_to "募集を探す", recruitments_path, class: "text-gray-600 hover:underline" %>
       <% if user_signed_in? %>
         <span><%= current_user.name %> さん</span>
         <%= button_to "ログアウト", destroy_user_session_path, method: :delete, class: "text-gray-600 hover:underline cursor-pointer" %>
